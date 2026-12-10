@@ -56,7 +56,7 @@ tests/                unit tests, including hand-computed examples
 
 - [x] **v1:** fuel moisture and wind network, inference by enumeration, command-line agent with trace
 - [ ] Set the probability tables from cited sources
-- [ ] **v2:** add Season and a hidden Santa Ana event node; variable elimination; diagnostic queries
+- [ ] **v2:** add Season, a hidden Santa Ana event node and satellite greenness (NDVI) as a reading of fuel moisture; variable elimination; diagnostic queries
 - [ ] **v3:** recommend the missing reading that would reduce uncertainty most
-- [ ] Evaluation on historical fire days and ordinary days, with a sensitivity check
-- [ ] **Stretch:** LLM agent with forecast, drought and network tools, plus a daily automated briefing
+- [ ] Evaluation on historical fire days (CAL FIRE incidents confirmed with NASA FIRMS satellite detections) and ordinary days, with a sensitivity check
+- [ ] **Stretch:** LLM agent with forecast, drought, satellite and network tools, plus a daily automated briefing
