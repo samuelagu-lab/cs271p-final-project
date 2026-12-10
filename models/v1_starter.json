@@ -1,0 +1,82 @@
+{
+  "_note": "v1 STARTER VALUES for testing the code only. Replace every number with values set from cited fire-weather sources before reporting results.",
+  "nodes": [
+    {
+      "name": "wind_speed",
+      "question": "Wind speed?",
+      "values": ["low", "moderate", "high"],
+      "parents": [],
+      "cpt": [
+        {"given": {}, "probs": {"low": 0.6, "moderate": 0.3, "high": 0.1}}
+      ]
+    },
+    {
+      "name": "humidity",
+      "question": "Relative humidity?",
+      "values": ["normal", "low"],
+      "parents": [],
+      "cpt": [
+        {"given": {}, "probs": {"normal": 0.8, "low": 0.2}}
+      ]
+    },
+    {
+      "name": "drought",
+      "question": "Drought level (U.S. Drought Monitor)?",
+      "values": ["none", "moderate", "severe"],
+      "parents": [],
+      "cpt": [
+        {"given": {}, "probs": {"none": 0.4, "moderate": 0.35, "severe": 0.25}}
+      ]
+    },
+    {
+      "name": "days_since_rain",
+      "question": "Days since the last rain?",
+      "values": ["<7", "7-30", ">30"],
+      "parents": [],
+      "cpt": [
+        {"given": {}, "probs": {"<7": 0.2, "7-30": 0.3, ">30": 0.5}}
+      ]
+    },
+    {
+      "name": "fuel_moisture",
+      "values": ["wet", "dry", "critically dry"],
+      "parents": ["drought", "days_since_rain", "humidity"],
+      "cpt": [
+        {"given": {"drought": "none", "days_since_rain": "<7", "humidity": "normal"}, "probs": {"wet": 0.8, "dry": 0.18, "critically dry": 0.02}},
+        {"given": {"drought": "none", "days_since_rain": "<7", "humidity": "low"}, "probs": {"wet": 0.6, "dry": 0.33, "critically dry": 0.07}},
+        {"given": {"drought": "none", "days_since_rain": "7-30", "humidity": "normal"}, "probs": {"wet": 0.6, "dry": 0.33, "critically dry": 0.07}},
+        {"given": {"drought": "none", "days_since_rain": "7-30", "humidity": "low"}, "probs": {"wet": 0.35, "dry": 0.5, "critically dry": 0.15}},
+        {"given": {"drought": "none", "days_since_rain": ">30", "humidity": "normal"}, "probs": {"wet": 0.35, "dry": 0.5, "critically dry": 0.15}},
+        {"given": {"drought": "none", "days_since_rain": ">30", "humidity": "low"}, "probs": {"wet": 0.15, "dry": 0.55, "critically dry": 0.3}},
+        {"given": {"drought": "moderate", "days_since_rain": "<7", "humidity": "normal"}, "probs": {"wet": 0.6, "dry": 0.33, "critically dry": 0.07}},
+        {"given": {"drought": "moderate", "days_since_rain": "<7", "humidity": "low"}, "probs": {"wet": 0.35, "dry": 0.5, "critically dry": 0.15}},
+        {"given": {"drought": "moderate", "days_since_rain": "7-30", "humidity": "normal"}, "probs": {"wet": 0.35, "dry": 0.5, "critically dry": 0.15}},
+        {"given": {"drought": "moderate", "days_since_rain": "7-30", "humidity": "low"}, "probs": {"wet": 0.15, "dry": 0.55, "critically dry": 0.3}},
+        {"given": {"drought": "moderate", "days_since_rain": ">30", "humidity": "normal"}, "probs": {"wet": 0.15, "dry": 0.55, "critically dry": 0.3}},
+        {"given": {"drought": "moderate", "days_since_rain": ">30", "humidity": "low"}, "probs": {"wet": 0.05, "dry": 0.45, "critically dry": 0.5}},
+        {"given": {"drought": "severe", "days_since_rain": "<7", "humidity": "normal"}, "probs": {"wet": 0.35, "dry": 0.5, "critically dry": 0.15}},
+        {"given": {"drought": "severe", "days_since_rain": "<7", "humidity": "low"}, "probs": {"wet": 0.15, "dry": 0.55, "critically dry": 0.3}},
+        {"given": {"drought": "severe", "days_since_rain": "7-30", "humidity": "normal"}, "probs": {"wet": 0.15, "dry": 0.55, "critically dry": 0.3}},
+        {"given": {"drought": "severe", "days_since_rain": "7-30", "humidity": "low"}, "probs": {"wet": 0.05, "dry": 0.45, "critically dry": 0.5}},
+        {"given": {"drought": "severe", "days_since_rain": ">30", "humidity": "normal"}, "probs": {"wet": 0.05, "dry": 0.45, "critically dry": 0.5}},
+        {"given": {"drought": "severe", "days_since_rain": ">30", "humidity": "low"}, "probs": {"wet": 0.02, "dry": 0.28, "critically dry": 0.7}}
+      ]
+    },
+    {
+      "name": "large_fire",
+      "values": ["yes", "no"],
+      "parents": ["fuel_moisture", "wind_speed"],
+      "cpt": [
+        {"given": {"fuel_moisture": "wet", "wind_speed": "low"}, "probs": {"yes": 0.001, "no": 0.999}},
+        {"given": {"fuel_moisture": "wet", "wind_speed": "moderate"}, "probs": {"yes": 0.004, "no": 0.996}},
+        {"given": {"fuel_moisture": "wet", "wind_speed": "high"}, "probs": {"yes": 0.02, "no": 0.98}},
+        {"given": {"fuel_moisture": "dry", "wind_speed": "low"}, "probs": {"yes": 0.005, "no": 0.995}},
+        {"given": {"fuel_moisture": "dry", "wind_speed": "moderate"}, "probs": {"yes": 0.015, "no": 0.985}},
+        {"given": {"fuel_moisture": "dry", "wind_speed": "high"}, "probs": {"yes": 0.05, "no": 0.95}},
+        {"given": {"fuel_moisture": "critically dry", "wind_speed": "low"}, "probs": {"yes": 0.02, "no": 0.98}},
+        {"given": {"fuel_moisture": "critically dry", "wind_speed": "moderate"}, "probs": {"yes": 0.05, "no": 0.95}},
+        {"given": {"fuel_moisture": "critically dry", "wind_speed": "high"}, "probs": {"yes": 0.12, "no": 0.88}}
+      ]
+    }
+  ]
+}
