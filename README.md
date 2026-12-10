@@ -68,6 +68,7 @@ wildfire/cli.py       command-line agent
 wildfire/priors.py    root priors counted from NOAA and Drought Monitor records
 models/               network files (structure and probability tables)
 tests/                unit tests, including hand-computed examples
+notebooks/            how_the_model_works.ipynb: the model explained step by step, with charts
 ```
 
 ## Roadmap
