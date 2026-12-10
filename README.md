@@ -41,6 +41,23 @@ The tests check this formula by hand, and also check **explaining away**: given 
 
 A model is a JSON file in `models/`. Each node lists its values, its parents and one CPT row per combination of parent values. The loader checks that every row is present and sums to 1, and that the network has no cycles.
 
+### Computing the priors
+
+Only root nodes have priors. `wildfire/priors.py` estimates each one as the fraction of past days (or weeks) at each level, with a pseudocount of 1 so a level that never appeared doesn't get probability 0. Count only years before your test days.
+
+```bash
+python -m wildfire.priors --years 2001-2015 \
+    --noaa data/noaa_daily.csv \
+    --usdm data/usdm_orange_county.csv \
+    --model models/v1_starter.json --out models/v1_counted.json
+```
+
+- `--noaa`: a NOAA daily station CSV, for example the daily summaries for a station near Irvine. Days since rain uses the `DATE` and `PRCP` columns by default (`--date-col`, `--precip-col` to change them). "T" (trace) counts as no rain.
+- `--usdm`: U.S. Drought Monitor weekly statistics for Orange County (FIPS 06059), as percent of area. The level is the worst category covering at least 50% of the county: D2 or worse is severe, D1 is moderate. Add `--usdm-categorical` if the D0–D4 columns are not cumulative.
+- v1 only: `--wind-col` and `--humidity-col` add the wind and humidity priors. They require `--wind-cutoffs` and `--humidity-cutoff`, which should come from your cited source.
+
+The script prints the counts behind every probability, and `--out` writes a copy of the model with those priors filled in.
+
 `models/v1_starter.json` holds **starter values for testing the code only**. Before reporting results, every number should be set from cited fire-weather sources (for example the National Weather Service's red flag warning criteria), with the sources listed here. The risk-level cut-offs in `wildfire/cli.py` are starter values too.
 
 ## Project layout
@@ -48,6 +65,7 @@ A model is a JSON file in `models/`. Each node lists its values, its parents and
 ```
 wildfire/network.py   Bayesian network, validation, inference by enumeration
 wildfire/cli.py       command-line agent
+wildfire/priors.py    root priors counted from NOAA and Drought Monitor records
 models/               network files (structure and probability tables)
 tests/                unit tests, including hand-computed examples
 ```
@@ -55,7 +73,8 @@ tests/                unit tests, including hand-computed examples
 ## Roadmap
 
 - [x] **v1:** fuel moisture and wind network, inference by enumeration, command-line agent with trace
-- [ ] Set the probability tables from cited sources
+- [ ] Download NOAA and Drought Monitor records and run `wildfire.priors`
+- [ ] Set the other probability tables from cited sources
 - [ ] **v2:** add Season, a hidden Santa Ana event node and satellite greenness (NDVI) as a reading of fuel moisture; variable elimination; diagnostic queries
 - [ ] **v3:** recommend the missing reading that would reduce uncertainty most
 - [ ] Evaluation on historical fire days (CAL FIRE incidents confirmed with NASA FIRMS satellite detections) and ordinary days, with a sensitivity check
